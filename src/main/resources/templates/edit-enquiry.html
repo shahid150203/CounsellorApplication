@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Enquiry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h3 class="mb-4">Edit Enquiry</h3>
+
+        <div th:if="${emsg}" class="alert alert-danger"
+             th:text="${emsg}"></div>
+
+        <form th:action="@{/updateEnquiry}"
+              th:object="${enquiry}" method="post">
+
+            <input type="hidden" th:field="*{enquiryId}">
+
+            <div class="mb-3">
+                <label>Student Name</label>
+                <input type="text" class="form-control"
+                       th:field="*{studentName}" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Student Phone</label>
+                <input type="text" class="form-control"
+                       th:field="*{studentPhno}" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Course Name</label>
+                <input type="text" class="form-control"
+                       th:field="*{courseName}" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Class Mode</label>
+                <select class="form-select"
+                        th:field="*{classMode}" required>
+                    <option value="">Select Class Mode</option>
+                    <option value="Online">Online</option>
+                    <option value="Offline">Offline</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Enquiry Status</label>
+                <select class="form-select"
+                        th:field="*{enquiryStatus}" required>
+                    <option value="">Select Status</option>
+                    <option value="Open">Open</option>
+                    <option value="Enrolled">Enrolled</option>
+                    <option value="Lost">Lost</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Update Enquiry
+            </button>
+
+            <a th:href="@{/viewEnquiries}"
+               class="btn btn-secondary">Cancel</a>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

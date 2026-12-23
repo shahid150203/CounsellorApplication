@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add Enquiry | CounsellorHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background:#f5f6fb; font-family:Arial,sans-serif; }
+        .sidebar { width:245px; min-height:100vh; position:fixed; background:#172554; color:white; padding:25px 17px; }
+        .brand { font-size:21px; font-weight:800; margin-bottom:45px; }
+        .nav-link { color:#cbd5e1; padding:13px; border-radius:10px; margin:7px 0; }
+        .nav-link:hover,.nav-link.active { background:#ffffff20; color:white; }
+        .main { margin-left:245px; padding:32px; }
+        .panel { background:white; border:1px solid #edf0f6; border-radius:18px; padding:30px; box-shadow:0 8px 25px #17255408; }
+        .form-control,.form-select { padding:13px; border-radius:10px; border-color:#e2e8f0; }
+        .btn-main { background:#4f46e5; color:white; padding:12px 22px; border-radius:10px; font-weight:bold; }
+        .btn-main:hover { background:#3730a3; color:white; }
+        @media(max-width:800px) {
+            .sidebar { width:70px; padding:20px 8px; }
+            .sidebar .brand-text,.sidebar .nav-text { display:none; }
+            .nav-link { text-align:center; }
+            .main { margin-left:70px; padding:15px; }
+            .panel { padding:20px; }
+        }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="brand"><i class="bi bi-mortarboard-fill text-info"></i> <span class="brand-text">CounsellorHub</span></div>
+    <div class="small text-white-50 mb-3">WORKSPACE</div>
+    <a th:href="@{/dashboard}" class="nav-link"><i class="bi bi-grid me-2"></i><span class="nav-text">Dashboard</span></a>
+    <a th:href="@{/add-enquiry}" class="nav-link active"><i class="bi bi-plus-circle me-2"></i><span class="nav-text">Add Enquiry</span></a>
+    <a th:href="@{/viewEnquiries}" class="nav-link"><i class="bi bi-people me-2"></i><span class="nav-text">View Enquiries</span></a>
+    <a th:href="@{/logout}" class="nav-link mt-5"><i class="bi bi-box-arrow-right me-2"></i><span class="nav-text">Logout</span></a>
+</aside>
+
+<main class="main">
+    <div class="mb-4">
+        <small class="text-primary fw-bold">ENQUIRY MANAGEMENT</small>
+        <h2 class="fw-bold">Add New Enquiry</h2>
+        <p class="text-secondary">Enter student information to create a new enquiry.</p>
+    </div>
+
+    <section class="panel">
+        <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="bg-primary-subtle text-primary p-3 rounded-3">
+                <i class="bi bi-person-lines-fill fs-3"></i>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-1">Student Information</h5>
+                <small class="text-secondary">Please fill in the details below.</small>
+            </div>
+        </div>
+
+        <div th:if="${smsg}" class="alert alert-success" th:text="${smsg}"></div>
+        <div th:if="${emsg}" class="alert alert-danger" th:text="${emsg}"></div>
+
+        <form th:action="@{/saveEnquiry}" th:object="${enquiry}" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Student Name</label>
+                    <input type="text" class="form-control" th:field="*{studentName}"
+                           placeholder="Enter student name" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Student Phone</label>
+                    <input type="tel" class="form-control" th:field="*{studentPhno}"
+                           placeholder="Enter phone number" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Course Name</label>
+                    <select class="form-select" th:field="*{courseName}" required>
+                        <option value="">Select Course</option>
+                        <option value="Java Full Stack">Java Full Stack</option>
+                        <option value="Python Full Stack">Python Full Stack</option>
+                        <option value="AWS">AWS</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Spring boot and Microservices">Spring boot and Microservices</option>
+                        <option value="Advance Java">Advance Java</option>
+                        <option value="Java 8 Features">Java 8 Features</option>
+                        <option value="Devops Full Stack">Devops Full Stack</option>
+                        <option value="Software Testing">Software Testing</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Class Mode</label>
+                    <select class="form-select" th:field="*{classMode}" required>
+                        <option value="">Select Class Mode</option>
+                        <option value="Online">Online</option>
+                        <option value="Offline">Offline</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Enquiry Status</label>
+                    <select class="form-select" th:field="*{enquiryStatus}" required>
+                        <option value="Open">Open</option>
+                        <option value="Enrolled">Enrolled</option>
+                        <option value="Lost">Lost</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <a th:href="@{/dashboard}" class="btn btn-light border px-4">Cancel</a>
+                <button type="submit" class="btn btn-main">
+                    <i class="bi bi-check-circle me-1"></i> Save Enquiry
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>
