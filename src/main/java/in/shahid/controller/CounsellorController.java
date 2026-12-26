@@ -45,7 +45,7 @@ public class CounsellorController {
         if(registerByCounsellor){
             redirectAttributes.addFlashAttribute("smsg","Registration Successful");
 
-            return "redirect:/";
+            return AppConstant.REDIRECT_LOGIN;
         }else {
             model.addAttribute("emsg","Registration Failed");
         }
@@ -73,7 +73,7 @@ public class CounsellorController {
         Counsellor counsellor=(Counsellor) session.getAttribute("loggedInUser");
 
         if (counsellor==null){
-            return "redirect:/";
+            return AppConstant.REDIRECT_LOGIN;
         }
 
         Integer counsellorId = counsellor.getCounsellorId();
@@ -89,7 +89,7 @@ public class CounsellorController {
     public String logout(HttpSession session){
         session.invalidate();
 
-        return "redirect:/";
+        return AppConstant.REDIRECT_LOGIN;
     }
 
 }
