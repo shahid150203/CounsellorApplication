@@ -1,11 +1,11 @@
-package in.shahid.serviceImplementation;
+package in.shahid.implementation;
 
 import in.shahid.entity.Counsellor;
 import in.shahid.entity.Enquiry;
 import in.shahid.repo.CounsellorRepo;
 import in.shahid.repo.EnquiryRepo;
 import in.shahid.request.ViewEnquiryFilterRequest;
-import in.shahid.serviceInterface.EnquiryService;
+import in.shahid.service.EnquiryService;
 import io.micrometer.common.util.StringUtils;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
@@ -27,11 +27,7 @@ public class EnquiryServiceImpl implements EnquiryService {
 
         // yaha counsellor id isliye diye hai taki pata rahe konte counsellor ne enquiry save kiya hai isliye set bhi kiya hai
 
-        Counsellor counsellor = counsellorRepo.findById(counsellorId).orElse(null);
-        if(counsellor==null){
-            throw new RuntimeException("No Counsellor Found");
-        }
-
+        Counsellor counsellor = counsellorRepo.findById(counsellorId).orElseThrow(()-> new RuntimeException("No Counsellor Found"));
         enquiry.setCounsellor(counsellor);
 
         return enquiryRepo.save(enquiry).getEnquiryId()!=null;
@@ -71,9 +67,7 @@ public class EnquiryServiceImpl implements EnquiryService {
         enq.setCounsellor(byId);
 
         Example<Enquiry> of = Example.of(enq);
-        List<Enquiry> enqList = enquiryRepo.findAll(of);
-
-        return enqList;
+        return enquiryRepo.findAll(of);
     }
 
     @Override

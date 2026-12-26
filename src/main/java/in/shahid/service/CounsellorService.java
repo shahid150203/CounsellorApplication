@@ -1,4 +1,4 @@
-package in.shahid.serviceInterface;
+package in.shahid.service;
 
 import in.shahid.entity.Counsellor;
 import in.shahid.response.DashboardResponse;

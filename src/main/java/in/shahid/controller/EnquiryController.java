@@ -1,9 +1,10 @@
 package in.shahid.controller;
 
+import in.shahid.constant.AppConstant;
 import in.shahid.entity.Counsellor;
 import in.shahid.entity.Enquiry;
 import in.shahid.request.ViewEnquiryFilterRequest;
-import in.shahid.serviceInterface.EnquiryService;
+import in.shahid.service.EnquiryService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,21 +27,21 @@ public class EnquiryController {
 
     @GetMapping("/add-enquiry")
     public String addEnquiryPage(Model model, HttpSession session){
-        Counsellor counsellor = (Counsellor) session.getAttribute("loggedInUser");
+        Counsellor counsellor = (Counsellor) session.getAttribute(AppConstant.LOGGED_IN_USER);
         if(counsellor==null){
-            return "redirect:/";
+            return AppConstant.REDIRECT_LOGIN;
         }
 
-        model.addAttribute("enquiry", new Enquiry());
+        model.addAttribute(AppConstant.ENQUIRY, new Enquiry());
         return "add-enquiry";
     }
 
     @PostMapping("/saveEnquiry")
     public String saveEnquiryController(HttpSession session, Enquiry enquiry,Model model){
-        Counsellor counsellor = (Counsellor)session.getAttribute("loggedInUser");
+        Counsellor counsellor = (Counsellor)session.getAttribute(AppConstant.LOGGED_IN_USER);
 
         if(counsellor==null){
-            return "redirect:/";
+            return AppConstant.REDIRECT_LOGIN;
         }
 
         Integer counsellorId = counsellor.getCounsellorId();
@@ -50,15 +51,15 @@ public class EnquiryController {
         }else {
             model.addAttribute("emsg", "Failed To Saved Enquiry");
         }
-        model.addAttribute("enquiry", new Enquiry());
+        model.addAttribute(AppConstant.ENQUIRY, new Enquiry());
         return "add-enquiry";
     }
 
     @GetMapping("/viewEnquiries")
     public String viewEnquiry(Model model, HttpSession session){
-        Counsellor counsellor=(Counsellor)session.getAttribute("loggedInUser");
+        Counsellor counsellor=(Counsellor)session.getAttribute(AppConstant.LOGGED_IN_USER);
         if(counsellor==null){
-            return "redirect:/";
+            return AppConstant.REDIRECT_LOGIN;
         }
 
         Integer counsellorId = counsellor.getCounsellorId();
@@ -70,9 +71,9 @@ public class EnquiryController {
 
     @GetMapping("/filterEnquiry")
     public String filterEnquiries(@ModelAttribute("filter") ViewEnquiryFilterRequest request, HttpSession session, Model model){
-        Counsellor counsellor=(Counsellor)session.getAttribute("loggedInUser");
+        Counsellor counsellor=(Counsellor)session.getAttribute(AppConstant.LOGGED_IN_USER);
         if(counsellor==null){
-            return "redirect:/";
+            return AppConstant.REDIRECT_LOGIN;
         }
         Integer counsellorId = counsellor.getCounsellorId();
         List<Enquiry> filteredEnquiry = enquiryService.getFilteredEnquiry(counsellorId, request);
@@ -87,10 +88,10 @@ public class EnquiryController {
                               Model model) {
 
         Counsellor counsellor =
-                (Counsellor) session.getAttribute("loggedInUser");
+                (Counsellor) session.getAttribute(AppConstant.LOGGED_IN_USER);
 
         if (counsellor == null) {
-            return "redirect:/";
+            return AppConstant.REDIRECT_LOGIN;
         }
 
         Enquiry enquiry = enquiryService.getEnquiryById(enqId);
@@ -102,7 +103,7 @@ public class EnquiryController {
             return "redirect:/viewEnquiries";
         }
 
-        model.addAttribute("enquiry", enquiry);
+        model.addAttribute(AppConstant.ENQUIRY, enquiry);
 
         return "edit-enquiry";
     }
@@ -113,10 +114,10 @@ public class EnquiryController {
                                 RedirectAttributes redirectAttributes) {
 
         Counsellor counsellor =
-                (Counsellor) session.getAttribute("loggedInUser");
+                (Counsellor) session.getAttribute(AppConstant.LOGGED_IN_USER);
 
         if (counsellor == null) {
-            return "redirect:/";
+            return AppConstant.REDIRECT_LOGIN;
         }
 
         boolean updated = enquiryService.updateEnquiry(

@@ -1,15 +1,16 @@
 package in.shahid.controller;
 
+import in.shahid.constant.AppConstant;
 import in.shahid.entity.Counsellor;
 import in.shahid.response.DashboardResponse;
-import in.shahid.serviceInterface.CounsellorService;
+import in.shahid.service.CounsellorService;
 import jakarta.servlet.http.HttpSession;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class CounsellorController {
@@ -21,33 +22,35 @@ public class CounsellorController {
 
     @GetMapping("/register")
     public String registerPage(Model model){
-        model.addAttribute("counsellor",new Counsellor());
-        return "register";
+        model.addAttribute(AppConstant.COUNSELLOR,new Counsellor());
+        return AppConstant.REGISTER;
     }
 
     @GetMapping("/")
     public String login(Model model){
-        model.addAttribute("counsellor",new Counsellor());
+        model.addAttribute(AppConstant.COUNSELLOR,new Counsellor());
         return "login";
     }
 
     @PostMapping ("/register")
-    public String registerCounsellor(Model model, @ModelAttribute("counsellor") Counsellor counsellor){
+    public String registerCounsellor(@ModelAttribute("counsellor") Counsellor counsellor, RedirectAttributes redirectAttributes, Model model){
 
         if ( counsellorService.emailExist(counsellor.getEmail())){
             model.addAttribute("emsg","Email Already Exist Please Try To Login");
-            model.addAttribute("counsellor",new Counsellor());
-            return "register";
+            model.addAttribute(AppConstant.COUNSELLOR,new Counsellor());
+            return AppConstant.REGISTER;
         }
 
         boolean registerByCounsellor = counsellorService.register(counsellor);
         if(registerByCounsellor){
-            model.addAttribute("smsg","Registration Successful Please Go And Login");
+            redirectAttributes.addFlashAttribute("smsg","Registration Successful");
+
+            return "redirect:/";
         }else {
             model.addAttribute("emsg","Registration Failed");
         }
-        model.addAttribute("counsellor",new Counsellor());
-        return "register";
+        model.addAttribute(AppConstant.COUNSELLOR,new Counsellor());
+        return AppConstant.REGISTER;
     }
 
     @PostMapping("/login")
@@ -59,7 +62,7 @@ public class CounsellorController {
             return "redirect:/dashboard";
         }else {
             model.addAttribute("emsg","Invalid Email and Password");
-            model.addAttribute("counsellor",new Counsellor());
+            model.addAttribute(AppConstant.COUNSELLOR,new Counsellor());
             return "login";
         }
     }
@@ -76,7 +79,7 @@ public class CounsellorController {
         Integer counsellorId = counsellor.getCounsellorId();
         DashboardResponse dashboardData = counsellorService.getDashboardData(counsellorId);
         model.addAttribute("dashboard",dashboardData);
-        model.addAttribute("counsellor",counsellor);
+        model.addAttribute(AppConstant.COUNSELLOR,counsellor);
 
         return "dashboard";
 

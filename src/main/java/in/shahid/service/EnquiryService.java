@@ -1,12 +1,7 @@
-package in.shahid.serviceInterface;
-
-import in.shahid.entity.Counsellor;
+package in.shahid.service;
 import in.shahid.entity.Enquiry;
 import in.shahid.request.ViewEnquiryFilterRequest;
-import in.shahid.response.DashboardResponse;
-
 import java.util.List;
-
 public interface EnquiryService {
 
     public boolean saveEnquiry(Enquiry enquiry, Integer counsellorId);

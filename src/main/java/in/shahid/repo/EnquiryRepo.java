@@ -1,8 +1,5 @@
 package in.shahid.repo;
-
-import in.shahid.entity.Counsellor;
 import in.shahid.entity.Enquiry;
-import jakarta.persistence.criteria.CriteriaBuilder;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

@@ -1,11 +1,11 @@
-package in.shahid.serviceImplementation;
+package in.shahid.implementation;
 
 import in.shahid.entity.Counsellor;
 import in.shahid.entity.Enquiry;
 import in.shahid.repo.CounsellorRepo;
 import in.shahid.repo.EnquiryRepo;
 import in.shahid.response.DashboardResponse;
-import in.shahid.serviceInterface.CounsellorService;
+import in.shahid.service.CounsellorService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -45,11 +45,11 @@ public class CounsellorServiceImpl implements CounsellorService {
 
         int totalEnq = enqList.size();
 
-        int enrolledEnqs = enqList.stream().filter(e -> e.getEnquiryStatus().equals("Enrolled")).collect(Collectors.toList()).size();
+        int enrolledEnqs = (int)enqList.stream().filter(e -> e.getEnquiryStatus().equals("Enrolled")).count();
 
-        int lostEnqs = enqList.stream().filter(e -> e.getEnquiryStatus().equals("Lost")).collect(Collectors.toList()).size();
+        int lostEnqs = (int)enqList.stream().filter(e -> e.getEnquiryStatus().equals("Lost")).count();
 
-        int openEnqs = enqList.stream().filter(e -> e.getEnquiryStatus().equals("Open")).collect(Collectors.toList()).size();
+        int openEnqs = (int)enqList.stream().filter(e -> e.getEnquiryStatus().equals("Open")).count();
 
 
         response.setTotalEnquiries(totalEnq);
